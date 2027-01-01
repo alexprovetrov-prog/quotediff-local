@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QuoteDiff Local</title><link rel="stylesheet" href="style.css"></head>
+<body><main><header><small>QUOTEDIFF / LOCAL</small><h1>Сравнение прайс-листов</h1><p>Новые товары, удаления и изменения цен. Файлы остаются в браузере.</p></header>
+<section class="inputs"><label>Старый CSV<input id="before" type="file" accept=".csv,.tsv"></label><label>Новый CSV<input id="after" type="file" accept=".csv,.tsv"></label></section>
+<nav><button id="run">Сравнить</button><button id="demo">Пример</button><button id="download" disabled>Экспорт CSV</button></nav>
+<p id="error" role="alert"></p><section id="results" hidden><h2>Результат</h2><p id="summary" aria-live="polite"></p>
+<label>Показать <select id="filter"><option value="all">Все</option><option value="changed">Изменены</option><option value="added">Добавлены</option><option value="removed">Удалены</option><option value="unchanged">Без изменений</option></select></label>
+<div class="scroll"><table><thead><tr><th>Артикул</th><th>Товар</th><th>Статус</th><th>Было</th><th>Стало</th><th>Разница</th></tr></thead><tbody id="body"></tbody></table></div></section>
+<footer>Колонки CSV: sku, name, price. Цены в одной валюте.</footer></main><script type="module" src="src/app.mjs"></script></body></html>
