@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Калькулятор маржи и доставки</title>
+<style>
+*{box-sizing:border-box}body{font:16px system-ui,sans-serif;background:#f3f5f7;color:#162435;margin:0;padding:20px}main{max-width:760px;margin:auto;background:white;padding:24px;border-radius:16px}h1{font-size:1.7rem}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}label{display:grid;gap:5px}input,button{font:inherit;padding:10px;border:1px solid #a9b4c0;border-radius:8px}button{background:#174b93;color:white;cursor:pointer}output{display:block;background:#edf4ff;padding:16px;border-radius:8px;margin-top:20px;white-space:pre-line}.note{color:#526275;font-size:.9rem}
+</style>
+<main><h1>Калькулятор маржи и доставки</h1><p>Посчитайте экономику партии с доставкой и комиссией.</p>
+<form id="form">
+<label>Количество, шт.<input name="quantity" type="number" min="1" step="1" value="10" required></label>
+<label>Закупка за единицу, ₽<input name="unitCost" type="number" min="0" step="0.01" value="100" required></label>
+<label>Доставка партии, ₽<input name="shipping" type="number" min="0" step="0.01" value="200" required></label>
+<label>Прочие расходы партии, ₽<input name="other" type="number" min="0" step="0.01" value="0" required></label>
+<label>Цена за единицу, ₽<input name="price" type="number" min="0" step="0.01" value="200" required></label>
+<label>Комиссия с выручки, %<input name="feePct" type="number" min="0" max="99" step="0.01" value="5" required></label>
+<label>Целевая маржа, %<input name="targetPct" type="number" min="0" max="99" step="0.01" value="20" required></label>
+<button>Рассчитать</button></form><output id="result" aria-live="polite"></output>
+<p class="note">Маржа считается от выручки, не от закупки. Налоги и НДС отдельно не учитываются; включите нужные суммы в расходы.</p></main>
+<script src="core.js"></script><script>
+const form=document.querySelector("#form"), out=document.querySelector("#result");
+const money=n=>n.toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2})+" ₽";
+function render(){
+ if(!form.checkValidity()){out.textContent="Проверьте введённые значения.";return}
+ const data=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,Number(v)]));
+ try{const r=MarginCalculator.calculate(data);
+ out.textContent="Расходы без комиссии: "+money(r.cost)+"\nВыручка: "+money(r.revenue)+"\nКомиссия: "+money(r.fee)+"\nПрибыль: "+money(r.profit)+"\nМаржа: "+(r.marginPct===null?"не определена":r.marginPct.toFixed(2)+"%")+"\nМинимальная цена для целевой маржи: "+money(r.minimumPrice);
+ }catch(e){out.textContent=e.message}
+}
+form.addEventListener("submit",e=>{e.preventDefault();render()});form.addEventListener("input",render);render();
+</script></html>
