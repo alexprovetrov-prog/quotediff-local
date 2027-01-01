@@ -1,0 +1,14 @@
+const assert = require("node:assert/strict");
+const {calculate} = require("./core.js");
+const base={quantity:10,unitCost:100,shipping:200,other:0,price:200,feePct:5,targetPct:20};
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8, `${a} != ${b}`);
+const r=calculate(base);
+near(r.cost,1200); near(r.revenue,2000); near(r.fee,100);
+near(r.profit,700); near(r.marginPct,35); near(r.minimumPrice,160);
+assert.equal(calculate({...base,price:0}).marginPct,null);
+assert.throws(()=>calculate({...base,quantity:0}));
+assert.throws(()=>calculate({...base,quantity:1.5}));
+assert.throws(()=>calculate({...base,shipping:-1}));
+assert.throws(()=>calculate({...base,feePct:80,targetPct:20}));
+assert.throws(()=>calculate({...base,price:NaN}));
+console.log("Все проверки калькулятора пройдены");
